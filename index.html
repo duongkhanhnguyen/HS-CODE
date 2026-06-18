@@ -6,10 +6,11 @@
     <title>Phần mềm Tổng hợp Mã HS Code và Tính Thuế Xuất Nhập Khẩu</title>
     <style>
         :root {
-            --primary-color: #0056b3;
-            --secondary-color: #f8f9fa;
-            --border-color: #dee2e6;
-            --text-color: #333;
+            --primary-color: #3498db; /* Màu xanh da trời chủ đạo */
+            --primary-hover: #2980b9; /* Màu xanh da trời đậm hơn khi hover */
+            --secondary-color: #fcf8e3; /* Màu vàng nhạt bổ trợ */
+            --border-color: #bcdff5; /* Màu viền xanh nhạt hài hòa */
+            --text-color: #2c3e50;
         }
 
         body {
@@ -17,13 +18,33 @@
             line-height: 1.6;
             color: var(--text-color);
             margin: 20px;
-            background-color: #f4f6f9;
+            background-color: #f0f7fc; /* Nền xanh da trời rất nhạt */
             padding-bottom: 60px; /* Tạo khoảng trống ở đáy để tránh bị đè bởi footer */
         }
 
         h2, h3 {
-            color: var(--primary-color);
+            color: var(--primary-hover);
             text-align: center;
+        }
+
+        /* Khung nền vàng nhạt cho phần tiêu đề phía trên */
+        .header-banner {
+            background-color: var(--secondary-color);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #fbeed5; /* Viền vàng nhạt nhẹ nhàng */
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);
+        }
+
+        .header-banner h2 {
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .header-banner p {
+            margin: 0;
         }
 
         /* Tabs Styling */
@@ -38,12 +59,13 @@
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            background: #e9ecef;
+            background: #e1f0fa;
             border: 1px solid var(--border-color);
             border-bottom: none;
             border-top-left-radius: 5px;
             border-top-right-radius: 5px;
             margin-right: 5px;
+            color: var(--primary-hover);
             transition: 0.3s;
         }
 
@@ -58,7 +80,7 @@
             background: white;
             padding: 20px;
             border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.15);
             position: relative;
         }
 
@@ -68,11 +90,14 @@
 
         /* Form Styling */
         .lookup-section {
-            background: #e7f1ff;
+            background: var(--secondary-color); /* Màu nền vàng nhạt */
             padding: 15px;
             border-radius: 5px;
             margin-bottom: 20px;
-            border-left: 5px solid var(--primary-color);
+            border-left: 5px solid #f1c40f; /* Viền vàng sậm tạo điểm nhấn */
+            border-top: 1px solid #fbeed5;
+            border-right: 1px solid #fbeed5;
+            border-bottom: 1px solid #fbeed5;
         }
 
         .grid-container {
@@ -91,6 +116,7 @@
             font-weight: bold;
             margin-bottom: 5px;
             font-size: 14px;
+            color: #34495e;
         }
 
         input, select {
@@ -98,22 +124,31 @@
             border: 1px solid var(--border-color);
             border-radius: 4px;
             font-size: 14px;
+            background-color: #fafdfb;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
         }
 
         .tax-section {
             border: 1px solid var(--border-color);
             padding: 15px;
             border-radius: 5px;
-            background: #fafafa;
+            background: #f7fbfe; /* Nền xanh da trời nhẹ */
             margin-bottom: 15px;
         }
 
         .tax-title {
             font-weight: bold;
-            color: #495057;
+            color: var(--primary-hover);
             margin-bottom: 10px;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 13px;
         }
 
         /* Table & Button Styling */
@@ -128,14 +163,16 @@
             transition: 0.2s;
         }
 
-        .btn-primary { background-color: #28a745; color: white; }
-        .btn-primary:hover { background-color: #218838; }
-        .btn-secondary { background-color: #17a2b8; color: white; }
-        .btn-secondary:hover { background-color: #138496; }
-        .btn-print { background-color: #ffc107; color: #212529; padding: 5px 10px; font-size: 12px; }
-        .btn-print:hover { background-color: #e0a800; }
-        .btn-calc { background-color: #e67e22; color: white; }
-        .btn-calc:hover { background-color: #d35400; }
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-secondary { background-color: #5ba4e5; color: white; }
+        .btn-secondary:hover { background-color: #348edb; }
+        .btn-print { background-color: #f39c12; color: white; padding: 5px 10px; font-size: 12px; }
+        .btn-print:hover { background-color: #d35400; }
+        .btn-calc { background-color: #34495e; color: white; }
+        .btn-calc:hover { background-color: #2c3e50; }
+        .btn-danger { background-color: #e74c3c; color: white; padding: 5px 10px; font-size: 12px; }
+        .btn-danger:hover { background-color: #c0392b; }
 
         .table-container {
             overflow-x: auto;
@@ -156,32 +193,56 @@
         }
 
         th {
-            background-color: #f1f3f5;
-            color: #333;
+            background-color: #e6f2fa; /* Màu xanh da trời nhạt cho tiêu đề bảng */
+            color: var(--primary-hover);
+            font-weight: bold;
         }
 
         .input-table {
             width: 85px;
             padding: 5px;
             font-size: 13px;
-            border: 1px solid #ccc;
+            border: 1px solid var(--border-color);
             border-radius: 3px;
         }
 
         .summary-box {
             margin-top: 25px;
             padding: 15px;
-            background-color: #fff9e6;
-            border-left: 5px solid #ffc107;
+            background-color: var(--secondary-color); /* Màu vàng nhạt */
+            border-left: 5px solid #f1c40f;
             border-radius: 4px;
+            border-top: 1px solid #fbeed5;
+            border-right: 1px solid #fbeed5;
+            border-bottom: 1px solid #fbeed5;
         }
 
         .summary-title {
             font-weight: bold;
             font-size: 16px;
-            color: #b58100;
-            margin-bottom: 10px;
+            color: #b78a00;
+            margin-bottom: 12px;
             text-transform: uppercase;
+        }
+
+        /* Bảng tổng hợp được tinh chỉnh lại cho sạch sẽ */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            margin-top: 5px;
+        }
+        .summary-table td {
+            padding: 10px 15px;
+            border: 1px solid #fbeed5;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .summary-table tr.total-row td {
+            background-color: #fff9e6;
+            border-top: 2px solid #f1c40f;
+            font-size: 16px;
+            padding: 12px 15px;
         }
 
         /* Định dạng dòng ghi chú của giảng viên ở cuối trang */
@@ -191,7 +252,7 @@
             border-top: 1px solid var(--border-color);
             text-align: center;
             font-style: italic;
-            color: #6c757d;
+            color: #7f8c8d;
             font-size: 13px;
             font-weight: bold;
         }
@@ -292,6 +353,14 @@
                 padding: 10px !important;
             }
 
+            .summary-table, .summary-table td {
+                border: 1px solid #000 !important;
+            }
+
+            .summary-table tr.total-row td {
+                background-color: #fff !important;
+            }
+
             .summary-box div {
                 color: #000 !important;
             }
@@ -300,8 +369,10 @@
 </head>
 <body>
 
-    <h2 class="no-print">PHẦN MỀM TỔNG HỢP MÃ HS CODE VÀ THUẾ SUẤT</h2>
-    <p class="no-print" style="text-align:center; font-style: italic;">Dành cho giảng dạy và thực hành chuyên ngành Logistics</p>
+    <div class="header-banner no-print">
+        <h2>PHẦN MỀM TỔNG HỢP MÃ HS CODE VÀ THUẾ SUẤT</h2>
+        <p style="font-style: italic;">Dành cho giảng dạy và thực hành chuyên ngành Logistics</p>
+    </div>
 
     <div class="tab-container no-print">
         <button class="tab-button active" onclick="openTab(event, 'tab1')">Tab 1: Thông tin nhập liệu</button>
@@ -311,7 +382,7 @@
 
     <div id="tab1" class="tab-content active print-active-section">
         <div class="lookup-section no-print">
-            <h4 style="margin-top: 0; color: #004085;">Hệ thống tra cứu dữ liệu hỗ trợ:</h4>
+            <h4 style="margin-top: 0; color: #b78a00;">Hệ thống tra cứu dữ liệu hỗ trợ:</h4>
             <div style="display: flex; gap: 20px; flex-wrap: wrap;">
                 <div>
                     <label>1. Tra cứu trực tuyến: </label>
@@ -403,7 +474,7 @@
 
             <div style="margin-top: 20px; text-align: center;">
                 <button type="button" class="btn btn-primary" onclick="addDataRow()">Ghi thông tin sản phẩm</button>
-                <button type="button" class="btn btn-secondary" style="background-color: #6c757d;" onclick="generateReport()">Lập báo cáo tổng hợp</button>
+                <button type="button" class="btn btn-secondary" style="background-color: #f1c40f; color: #2c3e50;" onclick="generateReport()">Lập báo cáo tổng hợp</button>
             </div>
         </form>
 
@@ -423,7 +494,7 @@
                         <th>Thuế Nhập khẩu<br><small>(NK% / TTBĐ% / BVMT / GTGT% / Khác%)</small></th>
                         <th>Thuế Xuất khẩu (%)<br><small>(XK / GTGT)</small></th>
                         <th>Danh mục kiểm tra</th>
-                        <th class="no-print">In ấn chi tiết</th>
+                        <th class="no-print">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -444,8 +515,8 @@
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 15px;" class="no-print">
-            <button class="btn btn-calc" style="padding: 12px 25px;" onclick="goToTaxTab()">Tính thuế -> Chuyển Tab 3</button>
-            <button class="btn btn-primary" style="background-color: #007bff; padding: 12px 25px;" onclick="printFullReport()">In toàn bộ báo cáo (Xuất PDF)</button>
+            <button class="btn btn-calc" style="padding: 12px 25px; background-color: var(--primary-color);" onclick="goToTaxTab()">Tính thuế -> Chuyển Tab 3</button>
+            <button class="btn btn-primary" style="background-color: #f1c40f; color: #2c3e50; padding: 12px 25px;" onclick="printFullReport()">In toàn bộ báo cáo (Xuất PDF)</button>
         </div>
         
         <div class="table-container">
@@ -496,7 +567,7 @@
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 15px;" class="no-print">
-            <button class="btn btn-primary" style="background-color: #ffc107; color:#212529; padding: 12px 25px;" onclick="printTaxTable()">In bảng tính thuế (Xuất PDF)</button>
+            <button class="btn btn-primary" style="background-color: #f1c40f; color:#212529; padding: 12px 25px;" onclick="printTaxTable()">In bảng tính thuế (Xuất PDF)</button>
         </div>
 
         <div class="table-container">
@@ -523,16 +594,32 @@
 
         <div class="summary-box">
             <div class="summary-title">📊 Tổng hợp các loại thuế phải nộp toàn biểu báo cáo:</div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; font-size: 14px; font-weight: bold;">
-                <div style="color: #27ae60;">1. Tổng Thuế Nhập Khẩu: <span id="sumNK">0</span> đ</div>
-                <div style="color: #2980b9;">2. Tổng Thuế Tiêu Thụ Đặc Biệt: <span id="sumTTDB">0</span> đ</div>
-                <div style="color: #8e44ad;">3. Tổng Thuế Bảo Vệ Môi Trường: <span id="sumBVMT">0</span> đ</div>
-                <div style="color: #d35400;">4. Tổng Thuế Giá Trị Gia Tăng (NK): <span id="sumGTGT">0</span> đ</div>
-                <div style="color: #c0392b;">5. Tổng Thuế Xuất Khẩu: <span id="sumXK">0</span> đ</div>
-                <div style="color: #34495e; border-top: 1px dashed #ccc; padding-top: 5px; grid-column: 1 / -1; font-size:16px;">
-                    🔥 TỔNG NGHĨA VỤ THUẾ PHẢI NỘP NGÂN SÁCH: <span id="sumTotal" style="color: #e74c3c; font-size:18px;">0</span> đ
-                </div>
-            </div>
+            <table class="summary-table">
+                <tr>
+                    <td style="color: #27ae60; width: 50%;">1. Tổng Thuế Nhập Khẩu:</td>
+                    <td><span id="sumNK">0</span> đ</td>
+                </tr>
+                <tr>
+                    <td style="color: #2980b9;">2. Tổng Thuế Tiêu Thụ Đặc Biệt:</td>
+                    <td><span id="sumTTDB">0</span> đ</td>
+                </tr>
+                <tr>
+                    <td style="color: #8e44ad;">3. Tổng Thuế Bảo Vệ Môi Trường:</td>
+                    <td><span id="sumBVMT">0</span> đ</td>
+                </tr>
+                <tr>
+                    <td style="color: #d35400;">4. Tổng Thuế Giá Trị Gia Tăng (NK):</td>
+                    <td><span id="sumGTGT">0</span> đ</td>
+                </tr>
+                <tr>
+                    <td style="color: #c0392b;">5. Tổng Thuế Xuất Khẩu:</td>
+                    <td><span id="sumXK">0</span> đ</td>
+                </tr>
+                <tr class="total-row">
+                    <td style="color: #e74c3c;">🔥 TỔNG NGHĨA VỤ THUẾ PHẢI NỘP NGÂN SÁCH:</td>
+                    <td style="color: #e74c3c; font-size: 18px;"><span id="sumTotal">0</span> đ</td>
+                </tr>
+            </table>
         </div>
 
         <div class="print-footer-tab3" style="font-style: italic;">
@@ -542,7 +629,7 @@
                     <td style="border:none !important; text-align: center;">
                         <p>Ngày..... tháng..... năm 2026</p>
                         <p style="font-weight: bold; margin-bottom: 55px;">Người lập biểu<br><small>(Sinh viên ký và ghi rõ họ tên)</small></p>
-                        <p style="font-weight: bold; font-style: normal; color:#0056b3;" id="taxStudentSignature">.......................................</p>
+                        <p style="font-weight: bold; font-style: normal; color: var(--primary-hover);" id="taxStudentSignature">.......................................</p>
                     </td>
                 </tr>
             </table>
@@ -657,22 +744,37 @@
                     <td><b>${item.svName}</b><br><small>${item.svId}</small></td>
                     <td>${item.prodInter} / <br><b>${item.prodVN}</b></td>
                     <td>${item.origin}</td>
-                    <td><span style="color:blue; font-weight:bold;">${item.hsCode}</span></td>
+                    <td><span style="color:#2980b9; font-weight:bold;">${item.hsCode}</span></td>
                     <td>${item.coForm}</td>
                     <td>${item.taxNK}% | ${item.taxTTDB}% | ${item.taxBVMT}đ | ${item.taxGTGT_NK}% | ${item.taxKhac}%</td>
                     <td>${item.taxXK}% | ${item.taxGTGT_XK}%</td>
                     <td>${item.inspection}</td>
-                    <td class="no-print">
-                        <button class="btn btn-print" type="button" onclick="printSingleProduct(${index})">In chi tiết</button>
+                    <td class="no-print" style="white-space: nowrap;">
+                        <button class="btn btn-print" type="button" style="margin-right: 5px;" onclick="printSingleProduct(${index})">In chi tiết</button>
+                        <button class="btn btn-danger" type="button" onclick="deleteDataRow(${index})">Xóa</button>
                     </td>
                 </tr>`;
                 tbody.innerHTML += row;
             });
         }
 
+        function deleteDataRow(index) {
+            if(confirm("Bạn có chắc chắn muốn xóa sản phẩm này không?")) {
+                productsDatabase.splice(index, 1);
+                renderTab1Table();
+                
+                if (document.getElementById('tab2').classList.contains('active')) {
+                    generateReport();
+                } else if (document.getElementById('tab3').classList.contains('active')) {
+                    goToTaxTab();
+                }
+            }
+        }
+
         function generateReport() {
             if(productsDatabase.length === 0) {
                 alert("Chưa có dữ liệu hàng hóa nào được ghi nhận. Vui lòng nhập liệu ở Tab 1 trước!");
+                document.querySelector('#tab2Table tbody').innerHTML = '';
                 return;
             }
 
@@ -687,7 +789,7 @@
                     <td>${item.prodInter}</td>
                     <td><b>${item.prodVN}</b></td>
                     <td>${item.origin}</td>
-                    <td><b style="color:blue;">${item.hsCode}</b></td>
+                    <td><b style="color:#2980b9;">${item.hsCode}</b></td>
                     <td>${item.coForm}</td>
                     <td>${item.taxNK}% / ${item.taxTTDB}% / ${item.taxBVMT}đ / ${item.taxGTGT_NK}% / ${item.taxKhac}%</td>
                     <td>${item.taxXK}% / ${item.taxGTGT_XK}%</td>
@@ -706,6 +808,8 @@
         function goToTaxTab() {
             if(productsDatabase.length === 0) {
                 alert("Chưa có dữ liệu hàng hóa nào để tiến hành tính thuế!");
+                document.querySelector('#tab3Table tbody').innerHTML = '';
+                sumUpGlobalTaxes();
                 return;
             }
 
@@ -719,7 +823,7 @@
                 let row = `<tr>
                     <td>${index + 1}</td>
                     <td><b>${item.prodVN}</b></td>
-                    <td><span style="color:blue; font-weight:bold;">${item.hsCode}</span></td>
+                    <td><span style="color:#2980b9; font-weight:bold;">${item.hsCode}</span></td>
                     <td><small>${item.coForm}</small></td>
                     <td>
                         <select id="tradeType_${index}" onchange="updateTaxRatesDisplay(${index})" style="width:100%; padding:3px;">
@@ -744,7 +848,7 @@
                         <div id="taxResult_${index}" style="font-size:11px; line-height:1.4; font-weight:bold; color:#2c3e50;">Chưa tính</div>
                     </td>
                     <td class="no-print">
-                        <button class="btn" style="background-color:#e67e22; color:white; padding:5px 8px; font-size:12px; margin:0;" onclick="calculateRowTax(${index})">Tính toán</button>
+                        <button class="btn" style="background-color:var(--primary-color); color:white; padding:5px 8px; font-size:12px; margin:0;" onclick="calculateRowTax(${index})">Tính toán</button>
                     </td>
                 </tr>`;
                 tbody.innerHTML += row;
@@ -867,17 +971,17 @@
                     <title>Chi tiết sản phẩm - ${item.hsCode}</title>
                     <style>
                         @page { size: A4 portrait; margin: 15mm; }
-                        body { font-family: Arial, sans-serif; line-height: 1.4; color: #333; margin: 0; padding: 0; font-size: 13px; }
-                        .header { text-align: center; margin-bottom: 15px; border-bottom: 2px double #0056b3; padding-bottom: 5px; }
-                        .header h2 { color: #0056b3; margin: 0 0 5px 0; font-size: 18px; text-transform: uppercase; }
-                        .section-title { font-weight: bold; background: #0056b3; color: white; padding: 5px 10px; margin-top: 15px; text-transform: uppercase; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                        body { font-family: Arial, sans-serif; line-height: 1.4; color: #2c3e50; margin: 0; padding: 0; font-size: 13px; }
+                        .header { text-align: center; margin-bottom: 15px; border-bottom: 2px double #3498db; padding-bottom: 5px; }
+                        .header h2 { color: #2980b9; margin: 0 0 5px 0; font-size: 18px; text-transform: uppercase; }
+                        .section-title { font-weight: bold; background: #3498db; color: white; padding: 5px 10px; margin-top: 15px; text-transform: uppercase; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
                         table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-                        table, th, td { border: 1px solid #dee2e6; }
+                        table, th, td { border: 1px solid #bcdff5; }
                         th, td { padding: 8px 12px; text-align: left; }
-                        th { width: 40%; background-color: #f8f9fa; font-weight: bold; }
+                        th { width: 40%; background-color: #f0f7fc; font-weight: bold; color: #2980b9; }
                         @media print {
-                            th { background-color: #f8f9fa !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-                            .section-title { background: #0056b3 !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                            th { background-color: #f0f7fc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                            .section-title { background: #3498db !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
                         }
                     </style>
                 </head>
@@ -893,7 +997,7 @@
                     <div class="section-title">II. Chi tiết thông tin hàng hóa</div>
                     <table>
                         <tr><th>Tên sản phẩm:</th><td><b>${item.prodVN}</b></td></tr>
-                        <tr><th>Mã HS Code áp dụng:</th><td><b style="color:blue;">${item.hsCode}</b></td></tr>
+                        <tr><th>Mã HS Code áp dụng:</th><td><b style="color:#2980b9;">${item.hsCode}</b></td></tr>
                         <tr><th>Hình thức Form C/O:</th><td>${item.coForm}</td></tr>
                         <tr><th>Kiểm tra chuyên ngành:</th><td>${item.inspection}</td></tr>
                     </table>
@@ -908,7 +1012,7 @@
                     <div style="margin-top: 40px; text-align: right;">
                         <p>Ngày..... tháng..... năm 2026</p>
                         <p style="font-weight: bold; margin-bottom: 50px;">Sinh viên thực hiện ký tên</p>
-                        <p style="font-weight: bold; color: #0056b3;">${item.svName}</p>
+                        <p style="font-weight: bold; color: #2980b9;">${item.svName}</p>
                     </div>
                     <script>window.onload = function() { window.print(); window.close(); }<\/script>
                 </body>
